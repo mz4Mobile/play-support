@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MYMobileTools — Mohamed Zouhaier | Applications Android</title>
+  <meta name="description" content="Portfolio officiel de MYMobileTools (Mohamed Zouhaier) : applications Android financières (ISO 20022, SEPA, ACH, SWIFT, IBAN) et utilitaires postaux hors-ligne." />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0f4c81;
+      --primary-hover: #0a365c;
+      --accent-fin: #e0f2fe;
+      --accent-fin-text: #0369a1;
+      --accent-util: #dcfce7;
+      --accent-util-text: #15803d;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #0f4c81 100%);
+      color: #ffffff;
+      padding: 3.5rem 1.25rem 3rem;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      margin: 0.4rem 0 0;
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      max-width: 680px;
+    }
+    .header-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+    .pill {
+      display: inline-block;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+    }
+
+    main {
+      padding: 2.5rem 1.25rem 3.5rem;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 2.25rem 0 1rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    .section-head:first-child { margin-top: 0; }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--text);
+    }
+    .section-head span {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.09);
+    }
+    .card-top {
+      display: flex;
+      gap: 0.95rem;
+      align-items: flex-start;
+    }
+    .app-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #e2e8f0;
+      flex-shrink: 0;
+    }
+    .app-icon-fallback {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #ffffff;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+    .app-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .app-meta {
+      margin-top: 0.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+    }
+    .tag {
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .tag-fin { background: var(--accent-fin); color: var(--accent-fin-text); }
+    .tag-util { background: var(--accent-util); color: var(--accent-util-text); }
+    .tag-neutral { background: #f1f5f9; color: var(--muted); }
+
+    .app-desc {
+      margin: 0.95rem 0 0.75rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .app-features {
+      margin: 0 0 1rem;
+      padding-left: 1.15rem;
+      color: #334155;
+      font-size: 0.87rem;
+    }
+    .app-features li { margin-bottom: 0.25rem; }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+    .pkg {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      color: #64748b;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--primary-hover); }
+
+    footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.25rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    footer h3 {
+      margin: 0 0 0.5rem;
+      color: var(--text);
+      font-size: 1rem;
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .copyright {
+      margin-top: 1.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand-row">
+        <div>
+          <h1 class="brand-title">MYMobileTools — Mohamed Zouhaier</h1>
+          <p class="brand-sub">
+            Développeur Android indépendant spécialisé dans les utilitaires financiers hors-ligne
+            (SEPA ISO 20022, ACH, SWIFT MT/MX, IBAN) et les annuaires de codes postaux internationaux.
+          </p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="pill">8 applications publiées sur Google Play</span>
+        <span class="pill">Traitement 100 % local &amp; hors-ligne</span>
+        <span class="pill">Tunisie</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- APPLICATIONS FINANCIERES -->
+    <div class="section-head">
+      <h2>Applications financières</h2>
+      <span>Paiements SEPA, ACH, relevés SWIFT MT/MX &amp; validation IBAN</span>
+    </div>
+    <div class="grid">
+      <!-- 1. SEPA -->
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <img class="app-icon" src="assets/logos/sepatransfer.png" alt="Logo SEPA XML Transfer & IBAN Tool" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="app-icon-fallback">SE</div>
+            <div>
+              <h3 class="app-title">SEPA XML Transfer &amp; IBAN Tool</h3>
+              <div class="app-meta">
+                <span class="tag tag-fin">Finance</span>
+                <span class="tag tag-neutral">10K+ téléchargements</span>
+                <span class="tag tag-neutral">4.0 ★</span>
+              </div>
+            </div>
+          </div>
+          <p class="app-desc">
+            Générez, éditez et validez des fichiers de virement bancaire SEPA XML (ISO 20022 <code>pain.001</code>) directement depuis votre téléphone — 100 % hors-ligne et sécurisé.
+          </p>
+          <ul class="app-features">
+            <li>Génération de remises SEPA XML (<code>pain.001</code>) multi-virements</li>
+            <li>Édition de fichiers XML existants &amp; carnet de bénéficiaires</li>
+            <li>Validation IBAN (Mod-97) et codes BIC/SWIFT (36 pays SEPA)</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="pkg">com.mz4mobile.sepatransfer</span>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.mz4mobile.sepatransfer" target="_blank" rel="noopener noreferrer">Google Play</a>
+        </div>
+      </article>
+
+      <!-- 2. ACH -->
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <img class="app-icon" src="assets/logos/achtools.png" alt="Logo Ach Transfer Tool" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="app-icon-fallback">AC</div>
+            <div>
+              <h3 class="app-title">Ach Transfer Tool</h3>
+              <div class="app-meta">
+                <span class="tag tag-fin">Finance</span>
+                <span class="tag tag-neutral">5K+ téléchargements</span>
+                <span class="tag tag-neutral">4.0 ★</span>
+              </div>
+            </div>
+          </div>
+          <p class="app-desc">
+            Gérez vos comptes bancaires professionnels, vos partenaires et créez des lots de transactions conformes au réseau américain ACH (NACHA) depuis votre mobile.
+          </p>
+          <ul class="app-features">
+            <li>Ajout de comptes bancaires et bénéficiaires/clients</li>
+            <li>Création de lots (batches) et export de fichier ACH prêt pour la banque</li>
+            <li>Données stockées localement sur l'appareil, sans transfert internet</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="pkg">com.mz4mobile.achtools</span>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.mz4mobile.achtools" target="_blank" rel="noopener noreferrer">Google Play</a>
+        </div>
+      </article>
+
+      <!-- 3. MX/MT Statement Reader -->
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <img class="app-icon" src="assets/logos/bicbank.png" alt="Logo MX/MT Statement Reader Offline" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="app-icon-fallback">MX</div>
+            <div>
+              <h3 class="app-title">MX/MT Statement Reader Offline</h3>
+              <div class="app-meta">
+                <span class="tag tag-fin">Finance</span>
+                <span class="tag tag-neutral">10K+ téléchargements</span>
+              </div>
+            </div>
+          </div>
+          <p class="app-desc">
+            Ouvrez, visualisez et convertissez vos relevés bancaires SWIFT MT940 et ISO 20022 MX <code>camt.053</code> hors-ligne, avec recherche complète des codes SWIFT/BIC.
+          </p>
+          <ul class="app-features">
+            <li>Lecture tabulaire des fichiers MX <code>camt.053</code> et MT940</li>
+            <li>Conversion MT940 vers format MX ISO 20022</li>
+            <li>Recherche SWIFT/BIC par nom de banque, code ou pays</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="pkg">com.mz4mobile.bicbank</span>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.mz4mobile.bicbank" target="_blank" rel="noopener noreferrer">Google Play</a>
+        </div>
+      </article>
+
+      <!-- 4. IBAN Checker -->
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <img class="app-icon" src="assets/logos/iban.png" alt="Logo IBAN Checker" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="app-icon-fallback">IB</div>
+            <div>
+              <h3 class="app-title">IBAN Checker</h3>
+              <div class="app-meta">
+                <span class="tag tag-fin">Finance</span>
+                <span class="tag tag-neutral">5K+ téléchargements</span>
+              </div>
+            </div>
+          </div>
+          <p class="app-desc">
+            Vérifiez instantanément un numéro IBAN et un code bancaire BIC/SWIFT, puis enregistrez et gérez votre liste d'IBAN sur votre appareil.
+          </p>
+          <ul class="app-features">
+            <li>Contrôle de validité IBAN et BIC/SWIFT</li>
+            <li>Sauvegarde et organisation d'une liste personnelle d'IBAN</li>
+            <li>Aucune donnée personnelle collectée</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="pkg">com.mz4mobile.iban</span>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.mz4mobile.iban" target="_blank" rel="noopener noreferrer">Google Play</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- APPLICATIONS UTILES -->
+    <div class="section-head">
+      <h2>Applications utiles</h2>
+      <span>Annuaires de codes postaux &amp; indicatifs téléphoniques hors-ligne</span>
+    </div>
+    <div class="grid">
+      <!-- 5. USA Zip/Area Code -->
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <img class="app-icon" src="assets/logos/usazipcode.png" alt="Logo USA Zip/Area Code" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="app-icon-fallback">US</div>
+            <div>
+              <h3 class="app-title">USA Zip/Area Code</h3>
+              <div class="app-meta">
+                <span class="tag tag-util">Outils</span>
+                <span class="tag tag-neutral">100K+ téléchargements</span>
+                <span class="tag tag-neutral">3.3 ★</span>
+              </div>
+            </div>
+          </div>
+          <p class="app-desc">
+            Recherchez un code ZIP américain par ville, État ou comté (et inversement), consultez l'indicatif téléphonique, le fuseau horaire et le type de code — 100 % hors-ligne.
+          </p>
+          <ul class="app-features">
+            <li>Recherche ville ↔ code ZIP, État et comté</li>
+            <li>Localisation sur Google Maps, area code &amp; fuseau horaire</li>
+            <li>Type de code (STANDARD, PO BOX, UNIQUE)</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="pkg">com.mz4mobile.usazipcode</span>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.mz4mobile.usazipcode" target="_blank" rel="noopener noreferrer">Google Play</a>
+        </div>
+      </article>
+
+      <!-- 6. Nigeria Postcodes -->
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <img class="app-icon" src="assets/logos/nigeriapostcode.png" alt="Logo NIGERIA POSTCODES" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="app-icon-fallback">NG</div>
+            <div>
+              <h3 class="app-title">NIGERIA POSTCODES</h3>
+              <div class="app-meta">
+                <span class="tag tag-util">Outils</span>
+                <span class="tag tag-neutral">10K+ téléchargements</span>
+              </div>
+            </div>
+          </div>
+          <p class="app-desc">
+            Trouvez et consultez rapidement n'importe quel code postal au Nigéria par nom de ville ou par État, sans connexion internet.
+          </p>
+          <ul class="app-features">
+            <li>Recherche multicritère par ville ou État</li>
+            <li>Fonctionne entièrement hors-ligne</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="pkg">com.mz4mobile.nigeriapostcode</span>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.mz4mobile.nigeriapostcode" target="_blank" rel="noopener noreferrer">Google Play</a>
+        </div>
+      </article>
+
+      <!-- 7. South Africa Postal Code -->
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <img class="app-icon" src="assets/logos/southafricapostcode.png" alt="Logo South Africa Postal Code" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="app-icon-fallback">ZA</div>
+            <div>
+              <h3 class="app-title">South Africa Postal Code</h3>
+              <div class="app-meta">
+                <span class="tag tag-util">Outils</span>
+                <span class="tag tag-neutral">1K+ téléchargements</span>
+              </div>
+            </div>
+          </div>
+          <p class="app-desc">
+            Trouvez le code postal de toute ville ou banlieue d'Afrique du Sud (Johannesburg, Le Cap, Durban, Pretoria, Soweto…) ou identifiez les localités associées à un code, hors-ligne.
+          </p>
+          <ul class="app-features">
+            <li>Recherche bidirectionnelle ville/banlieue ↔ code postal</li>
+            <li>Base accessible sans connexion internet</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="pkg">com.mz4mobile.southafricapostcode</span>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.mz4mobile.southafricapostcode" target="_blank" rel="noopener noreferrer">Google Play</a>
+        </div>
+      </article>
+
+      <!-- 8. Australia Postcodes -->
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <img class="app-icon" src="assets/logos/australiapostcode.png" alt="Logo Australia Postcodes" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="app-icon-fallback">AU</div>
+            <div>
+              <h3 class="app-title">Australia Postcodes</h3>
+              <div class="app-meta">
+                <span class="tag tag-util">Voyages &amp; local</span>
+                <span class="tag tag-neutral">1K+ téléchargements</span>
+              </div>
+            </div>
+          </div>
+          <p class="app-desc">
+            Recherchez et vérifiez rapidement les codes postaux de toutes les banlieues et localités d'Australie (Sydney, Melbourne, Brisbane, Perth, Adelaide, Canberra…), hors-ligne.
+          </p>
+          <ul class="app-features">
+            <li>Évitez les retards d'acheminement de courrier et livraisons</li>
+            <li>Fonctionne entièrement hors-ligne</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <span class="pkg">com.mz4mobile.australiapostcode</span>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.mz4mobile.australiapostcode" target="_blank" rel="noopener noreferrer">Google Play</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Éditeur &amp; Développeur</h3>
+          <p>
+            <strong>Mohamed Zouhaier</strong> — MYMobileTools<br />
+            Tunisie
+          </p>
+        </div>
+        <div>
+          <h3>Contact &amp; Support</h3>
+          <p>
+            Support applications : <a href="mailto:mz4mobile@gmail.com">mz4mobile@gmail.com</a><br />
+            Contact développeur : <a href="mailto:med.zouhaier@gmail.com">med.zouhaier@gmail.com</a>
+          </p>
+        </div>
+        <div>
+          <h3>Confidentialité</h3>
+          <p>
+            Les applications financières traitent les fichiers et données bancaires localement sur l'appareil de l'utilisateur.<br />
+            <a href="./privacy.html">Politique de confidentialité</a>
+          </p>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2026 MYMobileTools — Mohamed Zouhaier. Tous droits réservés.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
